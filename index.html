@@ -31,7 +31,6 @@
       position: relative;
       overflow-x: hidden;
     }
-    /* Ghosted Da Vinci Blueprint & Newton Engineering Background */
     .blueprint-bg {
       position: fixed;
       inset: 0;
@@ -39,8 +38,8 @@
       pointer-events: none;
       opacity: 0.14;
       background-image:
-        linear-gradient(to right, rgba(251, 191, 36, 0.12) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(251, 191, 36, 0.12) 1px, transparent 1px);
+        linear-gradient(to right, rgba(251, 191, 36, 0.14) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(251, 191, 36, 0.14) 1px, transparent 1px);
       background-size: 48px 48px;
     }
     .blueprint-svg {
@@ -83,9 +82,7 @@
       display: inline-block; border: none; border-radius: 10px;
       padding: 11px 16px; font-size: 13px; font-weight: 800;
       cursor: pointer; text-decoration: none; text-align: center;
-      transition: transform 0.1s ease, opacity 0.15s ease;
     }
-    .btn:active { transform: scale(0.98); }
     .btn-amber { background: var(--amber); color: var(--amber-dark); }
     .btn-green { background: var(--green); color: #020617; width: 100%; margin-top: 10px; }
     .btn-dark { background: var(--card); color: var(--text); border: 1px solid #334155; }
@@ -163,7 +160,6 @@
     .price-list { list-style: none; margin: 14px 0; font-size: 13px; color: #cbd5e1; }
     .price-list li { margin-bottom: 8px; }
 
-    /* Modal for Install Instructions */
     .modal-backdrop {
       position: fixed; inset: 0; z-index: 60;
       background: rgba(0, 0, 0, 0.85);
@@ -185,7 +181,10 @@
 </head>
 <body>
 
-  <!-- Ghosted Da Vinci Geometric Compass, Drafting & Newton Engineering Sketch Background -->
   <div class="blueprint-bg no-print"></div>
   <svg class="blueprint-svg no-print" viewBox="0 0 1200 900" fill="none" xmlns="http://w3.org" preserveAspectRatio="xMidYMid slice">
-    <!-- Da Vinci Vitruvian Circle & Square Geometry -->
+    <circle cx="920" cy="240" r="180" stroke="#fbbf24" stroke-width="1.2" stroke-dasharray="6 6" />
+    <rect x="765" y="85" width="310" height="310" stroke="#fbbf24" stroke-width="1" />
+    <line x1="740" y1="240" x2="1100" y2="240" stroke="#fbbf24" stroke-width="0.8" />
+    <line x1="920" y1="60" x2="920" y2="420" stroke="#fbbf24" stroke-width="0.8" />
+    <polygon points="120,760 440,760 440,560" stroke="#38bdf8" stroke-width="1.2" />
