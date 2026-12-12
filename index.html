@@ -32,40 +32,37 @@
       overflow-x: hidden;
     }
     .blueprint-bg {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      opacity: 0.14;
+      position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0.14;
       background-image:
         linear-gradient(to right, rgba(251, 191, 36, 0.14) 1px, transparent 1px),
         linear-gradient(to bottom, rgba(251, 191, 36, 0.14) 1px, transparent 1px);
       background-size: 48px 48px;
     }
     .blueprint-svg {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 0;
-      pointer-events: none;
-      opacity: 0.18;
+      position: fixed; inset: 0; width: 100%; height: 100%;
+      z-index: 0; pointer-events: none; opacity: 0.18;
     }
+    .formulas-bg {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      font-family: Georgia, serif; font-style: italic; color: rgba(251, 191, 36, 0.16);
+      font-size: 20px; user-select: none;
+    }
+    .f1 { position: absolute; top: 14%; left: 6%; }
+    .f2 { position: absolute; top: 48%; left: 8%; color: rgba(56, 189, 248, 0.16); }
+    .f3 { position: absolute; top: 58%; right: 8%; }
+    .f4 { position: absolute; bottom: 14%; left: 10%; }
     header, main, footer { position: relative; z-index: 10; }
     .container { max-width: 1100px; margin: 0 auto; padding: 0 16px; }
     header {
       position: sticky; top: 0; z-index: 40;
-      background: rgba(2, 6, 23, 0.94);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
-      padding: 12px 0;
+      background: rgba(2, 6, 23, 0.94); backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border); padding: 12px 0;
     }
     .nav-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .brand { display: flex; align-items: center; gap: 10px; }
     .logo {
       background: var(--amber); color: var(--amber-dark);
-      font-weight: 900; font-size: 14px;
-      width: 36px; height: 36px; border-radius: 8px;
+      font-weight: 900; font-size: 14px; width: 36px; height: 36px; border-radius: 8px;
       display: flex; align-items: center; justify-content: center;
       box-shadow: 0 0 16px rgba(251, 191, 36, 0.35);
     }
@@ -104,8 +101,8 @@
 
     .card {
       background: var(--card); border: 1px solid var(--border);
-      backdrop-filter: blur(10px);
-      border-radius: 16px; padding: 16px; box-shadow: 0 12px 30px rgba(0,0,0,0.55);
+      backdrop-filter: blur(10px); border-radius: 16px; padding: 16px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.55);
     }
     .card-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
     .card-kicker { font-size: 11px; font-weight: 800; color: var(--amber); text-transform: uppercase; }
@@ -161,8 +158,7 @@
     .price-list li { margin-bottom: 8px; }
 
     .modal-backdrop {
-      position: fixed; inset: 0; z-index: 60;
-      background: rgba(0, 0, 0, 0.85);
+      position: fixed; inset: 0; z-index: 60; background: rgba(0, 0, 0, 0.85);
       display: flex; align-items: center; justify-content: center; padding: 16px;
     }
     .modal-card {
@@ -183,8 +179,3 @@
 
   <div class="blueprint-bg no-print"></div>
   <svg class="blueprint-svg no-print" viewBox="0 0 1200 900" fill="none" xmlns="http://w3.org" preserveAspectRatio="xMidYMid slice">
-    <circle cx="920" cy="240" r="180" stroke="#fbbf24" stroke-width="1.2" stroke-dasharray="6 6" />
-    <rect x="765" y="85" width="310" height="310" stroke="#fbbf24" stroke-width="1" />
-    <line x1="740" y1="240" x2="1100" y2="240" stroke="#fbbf24" stroke-width="0.8" />
-    <line x1="920" y1="60" x2="920" y2="420" stroke="#fbbf24" stroke-width="0.8" />
-    <polygon points="120,760 440,760 440,560" stroke="#38bdf8" stroke-width="1.2" />
