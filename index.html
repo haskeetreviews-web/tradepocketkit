@@ -5,146 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0f172a" />
   <link rel="manifest" href="/manifest.json" />
-  <link rel="apple-touch-icon" href="/icons/icon-192.png" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Pocket Kit" />
-  <title>Trade Pocket Kit — Universal Pocket Companion for All Trades Worldwide</title>
-  <meta name="description" content="Built by a retired licensed builder & multi-trade contractor. Offline Digital Black Book, Concrete/Timber & Trig estimators, camera van stock, JSA/SWMS, and 30-second invoices for all trades." />
-  <script src="https://tailwindcss.com"></script>
-  <style>
-    @media print {
-      body * { visibility: hidden; }
-      #printable-doc, #printable-doc * { visibility: visible; }
-      #printable-doc {
-        position: absolute;
-        left: 0;
-        top: 0;
-        width: 100%;
-        background: #ffffff !important;
-        color: #0f172a !important;
-        border: none !important;
-        box-shadow: none !important;
-        padding: 16px !important;
-      }
-      .no-print { display: none !important; }
-    }
-  </style>
-</head>
-<body class="bg-slate-950 text-slate-100 antialiased selection:bg-amber-400 selection:text-slate-950">
-
-  <!-- Top Navigation -->
-  <header class="no-print sticky top-0 z-40 border-b border-slate-800 bg-slate-950/90 backdrop-blur">
-    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5">
-      <div class="flex items-center gap-2.5">
-        <div class="flex h-9 w-9 items-center justify-center rounded-lg bg-amber-400 font-black text-slate-950">TPK</div>
-        <div>
-          <span class="flex items-center gap-2 text-base font-extrabold tracking-tight text-white">
-            Trade Pocket Kit
-            <span id="pro-badge" class="hidden rounded bg-amber-400 px-1.5 py-0.5 text-[10px] font-black text-slate-950">PRO</span>
-          </span>
-          <span class="block text-[11px] text-emerald-400">● Global Offline Black Book, Estimators &amp; Quoting</span>
-        </div>
-      </div>
-
-      <div class="flex items-center gap-2.5">
-        <select id="region-select" onchange="changeRegion(this.value)" aria-label="Select Region and Currency" class="rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-xs font-bold text-amber-400 focus:border-amber-400 focus:outline-none">
-          <option value="AU">🇦🇺 AUD (GST)</option>
-          <option value="US">🇺🇸 USD (Tax)</option>
-          <option value="UK">🇬🇧 GBP (VAT)</option>
-          <option value="NZ">🇳🇿 NZD (GST)</option>
-          <option value="CA">🇨🇦 CAD (HST)</option>
-        </select>
-
-        <a href="#pocket-tool" class="hidden text-sm font-medium text-slate-300 hover:text-white md:inline">Black Book</a>
-        <a href="#quote-builder" class="hidden text-sm font-medium text-slate-300 hover:text-white md:inline">Quote / Invoice</a>
-        <a href="#pricing" class="hidden text-sm font-medium text-slate-300 hover:text-white md:inline">Pricing</a>
-        <button onclick="triggerInstall()" class="rounded-lg bg-amber-400 px-3.5 py-2 text-xs font-extrabold text-slate-950 transition hover:bg-amber-300 sm:text-sm">Install App</button>
-      </div>
-    </div>
-  </header>
-
-  <!-- Hero & Universal Field Toolkit Section -->
-  <section class="mx-auto max-w-6xl px-4 pb-12 pt-10 md:pt-16">
-    <div class="grid items-start gap-10 lg:grid-cols-12">
-      <div class="no-print lg:col-span-6">
-        <div class="mb-4 inline-flex flex-wrap items-center gap-2 rounded-full border border-amber-400/30 bg-amber-400/10 px-3 py-1 text-xs font-semibold text-amber-300">
-          Plumbers • Carpenters • Boilermakers • Sparkies • HVAC • Builders
-        </div>
-        <h1 class="text-4xl font-black tracking-tight text-white sm:text-5xl">
-          One Pocket App for <span class="text-amber-400">Every Trade on Site.</span>
-        </h1>
-        <p class="mt-5 text-lg leading-relaxed text-slate-300">
-          Built by a retired licensed builder &amp; multi-trade contractor—not a software desk. Get the Digital Engineer’s Black Book (Metric &amp; Imperial), concrete/trench &amp; timber estimators, roof trig, camera van stock, JSA/SWMS checklists, and 30-second invoices—100% offline anywhere in the world.
-        </p>
-        <div class="mt-7 flex flex-wrap items-center gap-3" id="start">
-          <button onclick="triggerInstall()" class="rounded-xl bg-amber-400 px-5 py-3 text-sm font-extrabold text-slate-950 shadow-lg shadow-amber-400/20 transition hover:bg-amber-300">
-            Add to Home Screen (Free)
-          </button>
-          <a href="#quote-builder" class="rounded-xl border border-slate-700 bg-slate-900 px-5 py-3 text-sm font-bold text-white transition hover:border-slate-500">
-            Open Quote / Invoice Builder ↓
-          </a>
-        </div>
-        <div class="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-xs font-medium text-slate-400">
-          <span>✓ Metric &amp; Imperial Ready</span>
-          <span>✓ Work Order &amp; Property Mode</span>
-          <span>✓ Xero / QuickBooks CSV Export</span>
-          <span>✓ 100% Zero-Signal Offline</span>
-        </div>
-      </div>
-
-      <!-- Interactive Universal Black Book, Estimators & Van Stock Widget -->
-      <div id="pocket-tool" class="no-print lg:col-span-6">
-        <div class="rounded-2xl border border-slate-800 bg-slate-900 p-5 shadow-2xl">
-          <div class="mb-4 flex items-center justify-between">
-            <div>
-              <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Universal Pocket Companion</span>
-              <h2 class="text-lg font-extrabold text-white">Digital Black Book &amp; Site Estimators</h2>
-            </div>
-            <span class="rounded bg-emerald-500/15 px-2 py-1 text-[11px] font-bold text-emerald-400">Works Offline</span>
-          </div>
-
-          <!-- 5 Category Tabs -->
-          <div class="mb-4 grid grid-cols-5 gap-1 rounded-xl bg-slate-950 p-1">
-            <button onclick="switchTab('blackbook')" id="tab-blackbook" class="rounded-lg bg-amber-400 py-2 text-[11px] font-extrabold text-slate-950">Black Book</button>
-            <button onclick="switchTab('vol')" id="tab-vol" class="rounded-lg py-2 text-[11px] font-bold text-slate-400 hover:text-white">Slab/Timber</button>
-            <button onclick="switchTab('trig')" id="tab-trig" class="rounded-lg py-2 text-[11px] font-bold text-slate-400 hover:text-white">Roof / Pitch</button>
-            <button onclick="switchTab('stock')" id="tab-stock" class="rounded-lg py-2 text-[11px] font-bold text-slate-400 hover:text-white">Van Stock</button>
-            <button onclick="switchTab('ohs')" id="tab-ohs" class="rounded-lg py-2 text-[11px] font-bold text-slate-400 hover:text-white">JSA / Safe</button>
-          </div>
-
-          <!-- Panel 1: Universal Digital Black Book -->
-          <div id="panel-blackbook" class="space-y-3">
-            <div class="flex gap-1.5">
-              <button onclick="switchBookChart('metric')" id="bb-btn-metric" class="flex-1 rounded-lg border border-amber-400/60 bg-amber-400/15 py-1.5 text-[11px] font-bold text-amber-300">Threads (M / UNC)</button>
-              <button onclick="switchBookChart('bsp')" id="bb-btn-bsp" class="flex-1 rounded-lg border border-slate-700 bg-slate-950 py-1.5 text-[11px] font-bold text-slate-400">Pipe (BSP/NPT)</button>
-              <button onclick="switchBookChart('steel')" id="bb-btn-steel" class="flex-1 rounded-lg border border-slate-700 bg-slate-950 py-1.5 text-[11px] font-bold text-slate-400">Steel &amp; Timber</button>
-            </div>
-
-            <div id="bb-chart-metric" class="max-h-48 overflow-y-auto rounded-xl border border-slate-800 bg-slate-950">
-              <table class="w-full text-left text-xs">
-                <thead class="sticky top-0 bg-slate-900 text-[11px] uppercase text-slate-400">
-                  <tr>
-                    <th class="px-3 py-2">Thread</th>
-                    <th class="px-3 py-2">Pitch / TPI</th>
-                    <th class="px-3 py-2 text-amber-400">Tap Drill</th>
-                    <th class="px-3 py-2">Clearance</th>
-                  </tr>
-                </thead>
-                <tbody class="divide-y divide-slate-800/80 font-mono text-slate-200">
-                  <tr><td class="px-3 py-1.5 font-bold">M5</td><td class="px-3 py-1.5">0.80 mm</td><td class="px-3 py-1.5 font-bold text-amber-400">4.2 mm</td><td class="px-3 py-1.5">5.5 mm</td></tr>
-                  <tr><td class="px-3 py-1.5 font-bold">M6</td><td class="px-3 py-1.5">1.00 mm</td><td class="px-3 py-1.5 font-bold text-amber-400">5.0 mm</td><td class="px-3 py-1.5">6.6 mm</td></tr>
-                  <tr><td class="px-3 py-1.5 font-bold">M8</td><td class="px-3 py-1.5">1.25 mm</td><td class="px-3 py-1.5 font-bold text-amber-400">6.8 mm</td><td class="px-3 py-1.5">9.0 mm</td></tr>
-                  <tr><td class="px-3 py-1.5 font-bold">M10</td><td class="px-3 py-1.5">1.50 mm</td><td class="px-3 py-1.5 font-bold text-amber-400">8.5 mm</td><td class="px-3 py-1.5">11.0 mm</td></tr>
-                  <tr><td class="px-3 py-1.5 font-bold">M12</td><td class="px-3 py-1.5">1.75 mm</td><td class="px-3 py-1.5 font-bold text-amber-400">10.2 mm</td><td class="px-3 py-1.5">13.5 mm</td></tr>
-                  <tr><td class="px-3 py-1.5 font-bold">M16</td><td class="px-3 py-1.5">2.00 mm</td><td class="px-3 py-1.5 font-bold text-amber-400">14.0 mm</td><td class="px-3 py-1.5">17.5 mm</td></tr>
-                  <tr><td class="px-3 py-1.5 font-bold text-sky-300">1/4"-20 UNC</td><td class="px-3 py-1.5">20 TPI</td><td class="px-3 py-1.5 font-bold text-amber-400">5.1 mm (#7)</td><td class="px-3 py-1.5">6.7 mm</td></tr><!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0f172a" />
-  <link rel="manifest" href="/manifest.json" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Pocket Kit" />
@@ -152,7 +12,7 @@
   <style>
     :root {
       --bg: #020617;
-      --card: #0f172a;
+      --card: rgba(15, 23, 42, 0.92);
       --card-dark: #090d16;
       --border: #1e293b;
       --text: #f8fafc;
@@ -164,15 +24,40 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
+      background-color: var(--bg);
       color: var(--text);
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
+      position: relative;
+      overflow-x: hidden;
     }
+    /* Ghosted Da Vinci Blueprint & Newton Engineering Background */
+    .blueprint-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.14;
+      background-image:
+        linear-gradient(to right, rgba(251, 191, 36, 0.12) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(251, 191, 36, 0.12) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+    .blueprint-svg {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.16;
+    }
+    header, main, footer { position: relative; z-index: 10; }
     .container { max-width: 1100px; margin: 0 auto; padding: 0 16px; }
     header {
       position: sticky; top: 0; z-index: 40;
-      background: rgba(2, 6, 23, 0.95);
+      background: rgba(2, 6, 23, 0.94);
+      backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
       padding: 12px 0;
     }
@@ -183,6 +68,7 @@
       font-weight: 900; font-size: 14px;
       width: 36px; height: 36px; border-radius: 8px;
       display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 0 16px rgba(251, 191, 36, 0.35);
     }
     .brand-title { font-weight: 800; font-size: 16px; display: block; }
     .brand-sub { font-size: 11px; color: var(--green); font-weight: 600; display: block; }
@@ -197,7 +83,9 @@
       display: inline-block; border: none; border-radius: 10px;
       padding: 11px 16px; font-size: 13px; font-weight: 800;
       cursor: pointer; text-decoration: none; text-align: center;
+      transition: transform 0.1s ease, opacity 0.15s ease;
     }
+    .btn:active { transform: scale(0.98); }
     .btn-amber { background: var(--amber); color: var(--amber-dark); }
     .btn-green { background: var(--green); color: #020617; width: 100%; margin-top: 10px; }
     .btn-dark { background: var(--card); color: var(--text); border: 1px solid #334155; }
@@ -219,7 +107,8 @@
 
     .card {
       background: var(--card); border: 1px solid var(--border);
-      border-radius: 16px; padding: 16px; box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+      backdrop-filter: blur(10px);
+      border-radius: 16px; padding: 16px; box-shadow: 0 12px 30px rgba(0,0,0,0.55);
     }
     .card-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
     .card-kicker { font-size: 11px; font-weight: 800; color: var(--amber); text-transform: uppercase; }
@@ -252,13 +141,13 @@
     .field label { display: block; font-size: 11px; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
     .field input { width: 100%; }
     .result-box { background: var(--card-dark); border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-top: 10px; font-size: 13px; }
-    .result-row { display: flex; justify-content: space-between; margin-bottom: 4px; }
+    .result-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
 
     .section { border-top: 1px solid var(--border); padding: 36px 0; }
     .section-title { font-size: 24px; font-weight: 900; margin-bottom: 6px; }
     .section-sub { font-size: 13px; color: var(--muted); margin-bottom: 18px; }
 
-    .doc-box { background: var(--card-dark); border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
+    .doc-box { background: rgba(9, 13, 22, 0.94); border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
     .doc-grid { display: grid; gap: 12px; grid-template-columns: 1fr; border-bottom: 1px solid var(--border); padding-bottom: 14px; margin-bottom: 14px; }
     @media (min-width: 700px) { .doc-grid { grid-template-columns: 1fr 1fr; } }
     .stack { display: flex; flex-direction: column; gap: 8px; }
@@ -270,9 +159,20 @@
     @media (min-width: 800px) { .cards-3 { grid-template-columns: repeat(3, 1fr); } }
     .price-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; }
     .price-card.featured { border: 2px solid var(--amber); }
-    .price-num { font-size: 34px; font-weight: 900; margin: 6px 0; }
+    .price-num { font-size: 32px; font-weight: 900; margin: 6px 0; }
     .price-list { list-style: none; margin: 14px 0; font-size: 13px; color: #cbd5e1; }
     .price-list li { margin-bottom: 8px; }
+
+    /* Modal for Install Instructions */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 60;
+      background: rgba(0, 0, 0, 0.85);
+      display: flex; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-card {
+      background: #0f172a; border: 2px solid var(--amber);
+      border-radius: 16px; max-width: 420px; width: 100%; padding: 20px;
+    }
 
     footer { border-top: 1px solid var(--border); padding: 24px 0; font-size: 12px; color: var(--muted); }
     @media print {
@@ -285,46 +185,7 @@
 </head>
 <body>
 
-  <header class="no-print">
-    <div class="container nav-row">
-      <div class="brand">
-        <div class="logo">TPK</div>
-        <div>
-          <span class="brand-title">Trade Pocket Kit</span>
-          <span class="brand-sub">● 100% Offline All-Trades Companion</span>
-        </div>
-      </div>
-      <div class="nav-actions">
-        <select id="region-select" onchange="changeRegion(this.value)">
-          <option value="AU">🇦🇺 AUD</option>
-          <option value="US">🇺🇸 USD</option>
-          <option value="UK">🇬🇧 GBP</option>
-          <option value="NZ">🇳🇿 NZD</option>
-          <option value="CA">🇨🇦 CAD</option>
-        </select>
-        <button onclick="triggerInstall()" class="btn btn-amber btn-sm">Install App</button>
-      </div>
-    </div>
-  </header>
-
-  <main class="container">
-    <section class="hero">
-      <div class="no-print">
-        <span class="pill">Plumbers • Carpenters • Boilermakers • Sparkies • HVAC</span>
-        <h1>One Pocket App for <span>Every Trade on Site.</span></h1>
-        <p class="lead">
-          Built by a retired licensed builder &amp; multi-trade contractor. Instant Digital Black Book (Metric &amp; Imperial), slab/timber &amp; roof pitch estimators, van stock, JSA/SWMS, and 30-second invoices—working 100% offline.
-        </p>
-        <div class="cta-row">
-          <button onclick="triggerInstall()" class="btn btn-amber">Add to Home Screen (Free)</button>
-          <a href="#quote-builder" class="btn btn-dark">Quote / Invoice Builder ↓</a>
-        </div>
-        <div class="checks">
-          <span>✓ Zero-Signal Offline</span>
-          <span>✓ Work Order &amp; Property Mode</span>
-          <span>✓ Xero / QuickBooks CSV</span>
-        </div>
-      </div>
-
-      <!-- Interactive Pocket Tool -->
-
+  <!-- Ghosted Da Vinci Geometric Compass, Drafting & Newton Engineering Sketch Background -->
+  <div class="blueprint-bg no-print"></div>
+  <svg class="blueprint-svg no-print" viewBox="0 0 1200 900" fill="none" xmlns="http://w3.org" preserveAspectRatio="xMidYMid slice">
+    <!-- Da Vinci Vitruvian Circle & Square Geometry -->
