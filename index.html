@@ -12,7 +12,7 @@
   <style>
     :root {
       --bg: #020617;
-      --card: rgba(15, 23, 42, 0.92);
+      --card: rgba(15, 23, 42, 0.94);
       --card-dark: #090d16;
       --border: #1e293b;
       --text: #f8fafc;
@@ -25,37 +25,30 @@
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 82% 22%, transparent 110px, rgba(251, 191, 36, 0.08) 111px, rgba(251, 191, 36, 0.08) 112px, transparent 113px),
+        radial-gradient(circle at 82% 22%, transparent 165px, rgba(56, 189, 248, 0.07) 166px, rgba(56, 189, 248, 0.07) 167px, transparent 168px),
+        linear-gradient(to right, rgba(251, 191, 36, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(251, 191, 36, 0.05) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
       color: var(--text);
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
-      position: relative;
-      overflow-x: hidden;
-    }
-    .blueprint-bg {
-      position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0.14;
-      background-image:
-        linear-gradient(to right, rgba(251, 191, 36, 0.14) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(251, 191, 36, 0.14) 1px, transparent 1px);
-      background-size: 48px 48px;
-    }
-    .blueprint-svg {
-      position: fixed; inset: 0; width: 100%; height: 100%;
-      z-index: 0; pointer-events: none; opacity: 0.18;
     }
     .formulas-bg {
-      position: fixed; inset: 0; z-index: 0; pointer-events: none;
-      font-family: Georgia, serif; font-style: italic; color: rgba(251, 191, 36, 0.16);
-      font-size: 20px; user-select: none;
+      position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
+      font-family: Georgia, serif; font-style: italic; color: rgba(251, 191, 36, 0.14);
+      font-size: 19px; user-select: none;
     }
-    .f1 { position: absolute; top: 14%; left: 6%; }
-    .f2 { position: absolute; top: 48%; left: 8%; color: rgba(56, 189, 248, 0.16); }
-    .f3 { position: absolute; top: 58%; right: 8%; }
-    .f4 { position: absolute; bottom: 14%; left: 10%; }
+    .f1 { position: absolute; top: 13%; left: 6%; }
+    .f2 { position: absolute; top: 44%; left: 7%; color: rgba(56, 189, 248, 0.14); }
+    .f3 { position: absolute; top: 62%; right: 6%; }
+    .f4 { position: absolute; bottom: 12%; left: 9%; }
     header, main, footer { position: relative; z-index: 10; }
     .container { max-width: 1100px; margin: 0 auto; padding: 0 16px; }
     header {
       position: sticky; top: 0; z-index: 40;
-      background: rgba(2, 6, 23, 0.94); backdrop-filter: blur(8px);
+      background: rgba(2, 6, 23, 0.96);
       border-bottom: 1px solid var(--border); padding: 12px 0;
     }
     .nav-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
@@ -101,7 +94,7 @@
 
     .card {
       background: var(--card); border: 1px solid var(--border);
-      backdrop-filter: blur(10px); border-radius: 16px; padding: 16px;
+      border-radius: 16px; padding: 16px;
       box-shadow: 0 12px 30px rgba(0,0,0,0.55);
     }
     .card-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
@@ -141,7 +134,7 @@
     .section-title { font-size: 24px; font-weight: 900; margin-bottom: 6px; }
     .section-sub { font-size: 13px; color: var(--muted); margin-bottom: 18px; }
 
-    .doc-box { background: rgba(9, 13, 22, 0.94); border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
+    .doc-box { background: rgba(9, 13, 22, 0.96); border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
     .doc-grid { display: grid; gap: 12px; grid-template-columns: 1fr; border-bottom: 1px solid var(--border); padding-bottom: 14px; margin-bottom: 14px; }
     @media (min-width: 700px) { .doc-grid { grid-template-columns: 1fr 1fr; } }
     .stack { display: flex; flex-direction: column; gap: 8px; }
@@ -177,5 +170,7 @@
 </head>
 <body>
 
-  <div class="blueprint-bg no-print"></div>
-  <svg class="blueprint-svg no-print" viewBox="0 0 1200 900" fill="none" xmlns="http://w3.org" preserveAspectRatio="xMidYMid slice">
+  <div class="formulas-bg no-print">
+    <div class="f1">F = m · a &nbsp;|&nbsp; φ = 1.618</div>
+    <div class="f2">a² + b² = c² &nbsp;|&nbsp; Rise = Run · tan(θ)</div>
+    <div class="f3">P = V · I &nbsp;|&nbsp; τ = r × F</div>
